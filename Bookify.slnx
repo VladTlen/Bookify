@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="Bookify.Api/Bookify.Api.csproj" Id="27db3208-c2bb-4caa-acb5-b205928b9f96" />
+    <Project Path="Bookify.Application/Bookify.Application.csproj" Id="2f74e2de-ea21-4705-874e-2b7e97987948" />
+    <Project Path="Bookify.Domain/Bookify.Domain.csproj" />
+    <Project Path="Bookify.Infrastructure/Bookify.Infrastructure.csproj" Id="da552030-16c1-4e2e-9ac0-82a41f86a7a8" />
+  </Folder>
+  <Folder Name="/test/" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>
