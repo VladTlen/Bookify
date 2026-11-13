@@ -54,8 +54,23 @@ services:
       - "5341:5341"
       - "8081:80"
 
+  bookify-redis:
+    image: redis:latest
+    container_name: Bookify.Redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - bookify-redis-data:/data
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
   bookify-db-data: {}
   keycloak-data: {}
   seq-data: {}
+  bookify-redis-data: {}
