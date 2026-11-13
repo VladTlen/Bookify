@@ -42,6 +42,20 @@ services:
     ports:
       - "18080:8080"
 
+  bookify-seq:
+    image: datalust/seq:latest
+    container_name: Bookify.Seq
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_PASSWORD: ${SEQ_PASSWORD}
+    volumes:
+      - seq-data:/data
+    ports:
+      - "5341:5341"
+      - "8081:80"
+
+
 volumes:
   bookify-db-data: {}
   keycloak-data: {}
+  seq-data: {}
