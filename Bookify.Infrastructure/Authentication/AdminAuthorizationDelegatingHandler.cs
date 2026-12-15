@@ -44,7 +44,7 @@ public sealed class AdminAuthorizationDelegatingHandler : DelegatingHandler
 
 		var authorizationRequest = new HttpRequestMessage(
 			HttpMethod.Post,
-			new Uri("http://bookify-idp:8080/realms/bookify/protocol/openid-connect/token"))
+			new Uri(_keycloakOptions.TokenUrl))
 		{
 			Content = authorizationRequestContent
 		};
