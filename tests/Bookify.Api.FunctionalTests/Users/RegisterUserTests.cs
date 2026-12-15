@@ -1,4 +1,4 @@
-﻿using Bookify.Api.Controllers.Users;
+using Bookify.Api.Controllers.Users;
 using Bookify.Api.FunctionalTests.Infrastructure;
 using FluentAssertions;
 using System.Net;
@@ -26,6 +26,22 @@ public class RegisterUserTests : BaseFunctionalTest
 
 		//Assert
 		response.StatusCode.Should().Be(HttpStatusCode.OK);
+	}
+
+	[Fact]
+	public async Task Register_ShouldReturnOk_WhenMultipleUsersAreRegisteredConcurrently()
+	{
+		// Arrange
+		var requests = Enumerable.Range(0, 5)
+			.Select(_ => new RegisterUserRequest($"concurrent-{Guid.NewGuid():N}@test.com", "first", "last", "12345"))
+			.ToList();
+
+		// Act
+		var responses = await Task.WhenAll(
+			requests.Select(request => HttpClient.PostAsJsonAsync("api/v1/users/register", request)));
+
+		// Assert
+		responses.Should().OnlyContain(response => response.StatusCode == HttpStatusCode.OK);
 	}
 
 	[Theory]

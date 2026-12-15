@@ -1,4 +1,4 @@
-﻿using Bookify.Domain.Users;
+using Bookify.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bookify.Infrastructure.Configurations;
@@ -26,5 +26,30 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
 		builder.HasIndex(user => user.Email).IsUnique();
 
 		builder.HasIndex(user => user.IdentityId).IsUnique();
+
+		builder.HasMany(user => user.Roles)
+			.WithMany()
+			.UsingEntity<Dictionary<string, object>>(
+				"RoleUser",
+				role => role
+					.HasOne<Role>()
+					.WithMany()
+					.HasForeignKey("RolesId")
+					.HasConstraintName("fk_role_user_role_roles_id")
+					.OnDelete(DeleteBehavior.Cascade),
+				user => user
+					.HasOne<User>()
+					.WithMany()
+					.HasForeignKey("UsersId")
+					.HasConstraintName("fk_role_user_user_users_id")
+					.OnDelete(DeleteBehavior.Cascade),
+				join =>
+				{
+					join.ToTable("role_user");
+					join.HasKey("RolesId", "UsersId").HasName("pk_role_user");
+					join.HasIndex("UsersId").HasDatabaseName("ix_role_user_users_id");
+					join.Property<int>("RolesId").HasColumnName("roles_id");
+					join.Property<Guid>("UsersId").HasColumnName("users_id");
+				});
 	}
 }
