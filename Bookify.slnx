@@ -6,11 +6,11 @@
     <Project Path="Bookify.Infrastructure/Bookify.Infrastructure.csproj" Id="da552030-16c1-4e2e-9ac0-82a41f86a7a8" />
   </Folder>
   <Folder Name="/test/">
-    <Project Path="../Bookify.Api.FunctionalTests/Bookify.Api.FunctionalTests.csproj" Id="44e615bd-cc61-48fd-9edb-0387210aedb8" />
-    <Project Path="../Bookify.Application.IntegrationTests/Bookify.Application.IntegrationTests.csproj" Id="75352ca5-cac4-4698-8185-6823e08c2a5a" />
-    <Project Path="../Bookify.Application.UnitTests/Bookify.Application.UnitTests.csproj" Id="a9f63d91-2b83-4ef9-b7ae-d35aba533768" />
-    <Project Path="../Bookify.ArchitectureTests/Bookify.ArchitectureTests.csproj" Id="5322ba66-9ef0-400a-8c05-9aa840fdfd81" />
-    <Project Path="../Bookify.Domain.UnitTests/Bookify.Domain.UnitTests.csproj" Id="24e25f64-bbeb-4ade-8d2a-eab2bc75dbed" />
+    <Project Path="tests/Bookify.Api.FunctionalTests/Bookify.Api.FunctionalTests.csproj" Id="44e615bd-cc61-48fd-9edb-0387210aedb8" />
+    <Project Path="tests/Bookify.Application.IntegrationTests/Bookify.Application.IntegrationTests.csproj" Id="75352ca5-cac4-4698-8185-6823e08c2a5a" />
+    <Project Path="tests/Bookify.Application.UnitTests/Bookify.Application.UnitTests.csproj" Id="a9f63d91-2b83-4ef9-b7ae-d35aba533768" />
+    <Project Path="tests/Bookify.ArchitectureTests/Bookify.ArchitectureTests.csproj" Id="5322ba66-9ef0-400a-8c05-9aa840fdfd81" />
+    <Project Path="tests/Bookify.Domain.UnitTests/Bookify.Domain.UnitTests.csproj" Id="24e25f64-bbeb-4ade-8d2a-eab2bc75dbed" />
   </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
