@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.StackExchangeRedis;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Testcontainers.Keycloak;
@@ -35,14 +34,8 @@ public class IntegrationTestWebAppFactory : WebApplicationFactory<Program>, IAsy
 	{
 		builder.UseEnvironment("Development");
 
-		builder.ConfigureAppConfiguration((_, configuration) =>
-		{
-			configuration.AddInMemoryCollection(new Dictionary<string, string?>
-			{
-				["ConnectionStrings:Database"] = "Host=localhost;Database=bookify;Username=postgres;Password=postgres",
-				["ConnectionStrings:Cache"] = "localhost:6379"
-			});
-		});
+		builder.UseSetting("ConnectionStrings:Database", "Host=localhost;Database=bookify;Username=postgres;Password=postgres");
+		builder.UseSetting("ConnectionStrings:Cache", "localhost:6379");
 
 		builder.ConfigureTestServices(services =>
 		{
