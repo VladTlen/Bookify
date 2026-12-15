@@ -10,6 +10,8 @@ services:
         condition: service_healthy
     environment:
       ConnectionStrings__Database: "Host=bookify-db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Keycloak__AdminClientSecret: "${KEYCLOAK_ADMIN_CLIENT_SECRET:?Set KEYCLOAK_ADMIN_CLIENT_SECRET in .env}"
+      Keycloak__AuthClientSecret: "${KEYCLOAK_AUTH_CLIENT_SECRET:?Set KEYCLOAK_AUTH_CLIENT_SECRET in .env}"
 
   bookify-db:
     image: postgres:17
@@ -33,8 +35,8 @@ services:
     container_name: Bookify.Identity
     command: ["start-dev"]
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
-      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+      KC_BOOTSTRAP_ADMIN_USERNAME: "${KEYCLOAK_ADMIN:?Set KEYCLOAK_ADMIN in .env}"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD in .env}"
       KC_HOSTNAME: http://localhost:18080
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     volumes:

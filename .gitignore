@@ -362,3 +362,8 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /k8s/postgres.yaml
+
+# Local environment files
+.env
+.env.*
+!.env.example

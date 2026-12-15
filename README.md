@@ -65,13 +65,27 @@ Reserved ──> Confirmed ──> Completed
 
 Нужны .NET SDK 10 и Docker Desktop с Docker Compose.
 
+Создайте локальный `.env` из шаблона и при необходимости замените значения:
+
+```bash
+cp .env.example .env
+```
+
+В Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Запуск:
+
 ```bash
 docker compose up -d --build
 ```
 
 Сервисы: API — http://localhost:8080, PostgreSQL — `localhost:15432`, Keycloak — http://localhost:18080, Seq — http://localhost:8081.
 
-Keycloak стартует без готового realm. Для регистрации и входа нужно один раз настроить realm `bookify`, клиентов `bookify-auth-client` и `bookify-admin-client` и секреты, соответствующие конфигурации приложения. Миграции в Development применяются автоматически. Наполнение через `SeedDataExtensions` по умолчанию отключено: вызов `app.SeedData()` закомментирован.
+Keycloak стартует без готового realm. Для регистрации и входа нужно один раз настроить realm `bookify` и клиентов `bookify-auth-client` и `bookify-admin-client`. Секреты клиентов из `.env` (`KEYCLOAK_AUTH_CLIENT_SECRET` и `KEYCLOAK_ADMIN_CLIENT_SECRET`) должны совпадать с секретами этих клиентов в Keycloak. Миграции в Development применяются автоматически. Наполнение через `SeedDataExtensions` по умолчанию отключено: вызов `app.SeedData()` закомментирован.
 
 Development-конфигурация рассчитана на Docker-сеть. При запуске API на хосте переопределите строки подключения и адреса Keycloak через user-secrets или переменные окружения.
 
@@ -101,4 +115,4 @@ dotnet test Bookify.slnx
 - `EmailService` — заглушка, письма не отправляются.
 - Минимальные API-эндпоинты из `BookingsEndpoints` не подключены; используется контроллерный вариант.
 - Нет CI и автоматического импорта Keycloak realm.
-- В репозитории есть dev-секреты (`.env`, `appsettings.Development.json`). Перед публикацией их нужно заменить, вынести в user-secrets или менеджер секретов и удалить из истории Git.
+- Секреты не хранятся в репозитории: локальные значения записываются в `.env`, который создаётся из `.env.example` и исключён из Git. Для реального окружения используйте собственные секреты и менеджер секретов.
